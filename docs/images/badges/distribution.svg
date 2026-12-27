@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="28" role="img" aria-label="LANGUAGES: 15 BUILT-IN">
+  <g shape-rendering="crispEdges">
+    <rect width="98" height="28" fill="#555555"/>
+    <rect x="98" width="120" height="28" fill="#4A4F55"/>
+  </g>
+  
+  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="100">
+    <text x="490" y="175" transform="scale(.1)" letter-spacing="8">LANGUAGES</text>
+    <text x="1580" y="175" transform="scale(.1)" font-weight="bold" letter-spacing="8">15 BUILT-IN</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="207" height="28" role="img" aria-label="TARGETS: 50 / 166 MODELS">
+  <g shape-rendering="crispEdges">
+    <rect width="71" height="28" fill="#555555"/>
+    <rect x="71" width="136" height="28" fill="#00979D"/>
+  </g>
+  
+  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="100">
+    <text x="355" y="175" transform="scale(.1)" letter-spacing="8">TARGETS</text>
+    <text x="1390" y="175" transform="scale(.1)" font-weight="bold" letter-spacing="8">50 / 166 MODELS</text>
+  </g>
+</svg>

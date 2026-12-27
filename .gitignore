@@ -1,0 +1,28 @@
+# Python & local toolchain
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.tools/
+.pytest_cache/
+*.egg-info/
+
+# Build & distribution outputs (generated via `python3 -m klokfaces build`)
+dist/
+build/
+
+# Credentials & local signing keys (NEVER commit)
+.env
+.env.*
+*.pem
+*.der
+*.keystore
+*.jks
+*developer_key*
+*auth_key*
+*token_dump*
+
+# OS metadata
+.DS_Store
+Thumbs.db

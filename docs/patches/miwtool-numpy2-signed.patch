@@ -1,0 +1,64 @@
+diff --git a/encoder/base_encoder.py b/encoder/base_encoder.py
+index 2e436d7..b1d3a92 100644
+--- a/encoder/base_encoder.py
++++ b/encoder/base_encoder.py
+@@ -22,6 +22,8 @@ class Encoder:
+         self.f.write(b)
+ 
+     def writele(self, i: int, length):
++        if i < 0:  # two's complement (int16 pivots etc.)
++            i += 1 << (8 * length)
+         self.f.write(i.to_bytes(length, "little"))
+ 
+     def write_string(self, s: str, length):
+diff --git a/image.py b/image.py
+index e16a2a0..e153c9e 100644
+--- a/image.py
++++ b/image.py
+@@ -74,7 +74,7 @@ class ImageEncoder:
+         width = img_array.shape[1]
+         height = img_array.shape[0]
+         new_img_array = np.ndarray((height, width), dtype=">u2")
+-        mask_array = np.ndarray((height, width), dtype=np.byte)
++        mask_array = np.ndarray((height, width), dtype=np.uint8)
+         for y in range(height):
+             for x in range(width):
+                 pixel = img_array[y, x]
+@@ -84,7 +84,7 @@ class ImageEncoder:
+                 mask_array[y, x] = pixel[3]
+         if spacing > 0:
+             new_img_array = np.hstack((new_img_array, np.zeros((height, spacing)))).astype(">u2")
+-            mask_array = np.hstack((mask_array, np.zeros((height, spacing), dtype=np.byte)))
++            mask_array = np.hstack((mask_array, np.zeros((height, spacing), dtype=np.uint8)))
+         elif spacing < 0:
+             assert width > -spacing
+             new_img_array = new_img_array[:, :width+spacing].copy(order="C")
+diff --git a/encoder/watch_face_encoder.py b/encoder/watch_face_encoder.py
+index 791be1c..a127af2 100644
+--- a/encoder/watch_face_encoder.py
++++ b/encoder/watch_face_encoder.py
+@@ -35,13 +35,19 @@ class WatchFaceEncoder(Encoder):
+         data_offset = HEADER_OFFSETS["components_offsets"].value + self.offsets_encoder.nbytes
+         self.seek(data_offset)
+ 
++        seen_ot3 = {}
+         for component_encoder in self.component_encoders:
+             for property_type, property_index, property_data in component_encoder.iter_properties():
+-                self.offsets_encoder.add_offset(
+-                    property_type, property_index,
+-                    self.f.tell(), len(property_data)
+-                )
+-                self.write(property_data)
++                if property_type == 0x3 and property_data in seen_ot3:
++                    off, sz = seen_ot3[property_data]
++                    self.offsets_encoder.add_offset(property_type, property_index, off, sz)
++                else:
++                    off = self.f.tell()
++                    sz = len(property_data)
++                    self.offsets_encoder.add_offset(property_type, property_index, off, sz)
++                    self.write(property_data)
++                    if property_type == 0x3:
++                        seen_ot3[property_data] = (off, sz)
+         preview_offset = self.whereami()
+         self.write(self.preview_encoder.encoded_data[0][2])
+ 
