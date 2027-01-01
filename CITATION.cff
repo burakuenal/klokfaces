@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "KlokFaces: Cross-Platform Watchface IR Compiler and Store-Free Smartwatch Studio"
+message: "If you use this software in research or derivative work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Ünal"
+    given-names: "Burak"
+    orcid: "https://orcid.org/0000-0002-8661-9300"
+version: "1.0.0"
+date-released: "2027-01-02"
+license: "MIT"
+repository-code: "https://github.com/burakuenal/klokfaces"
+abstract: >-
+  A store-free cross-platform watchface studio and compiler built around a
+  unified intermediate representation (KlokFaceIR) with procedural graphics
+  rendering and local BLE/ADB deployment packaging supporting 12 smartwatch
+  ecosystems, 50 target device profiles, and 166+ hardware models.
+keywords:
+  - "compiler"
+  - "intermediate representation"
+  - "smartwatch"
+  - "wearables"
+  - "procedural graphics"
+  - "Bluetooth Low Energy"
+  - "embedded systems"
+  - "Python"
